@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coal-950: #0b0c0e;
+  --color-coal-900: #101216;
+  --color-coal-800: #171a1f;
+  --color-bone: #f8fafc;
+  --color-ash: #94a3b8;
+  --color-dim: #475569;
+  --color-ember: #ffffff;
+  --color-ember-hot: #e2e8f0;
+  --color-heat: #cbd5e1;
+  --color-shakti-gold: #ffffff;
+  --color-shakti-crimson: #94a3b8;
+
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hindi: "Teko", "Noto Sans Devanagari", "Space Grotesk", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-coal-950);
+  color: var(--color-bone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b0c0e;
+}
+
+:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ---------- animated equalizer bars ---------- */
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  animation: eq-bounce 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-static {
+  animation: none;
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+}
+
+/* ---------- slow drift for the gym footage ---------- */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translateZ(0);
+  }
+  100% {
+    transform: scale(1.10) translate3d(-10px, 8px, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 40s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* ---------- entrances ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes boot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.boot-pulse {
+  animation: boot-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---------- buffering stripes for the progress fill ---------- */
+.stripes-amber {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.9) 0 5px,
+    rgba(255, 255, 255, 0.35) 5px 10px
+  );
+}
+
+/* ---------- film grain ---------- */
+.grain {
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 30%, rgba(11, 12, 14, 0.85) 100%);
+}
+
+/* ---------- dumbbell plate rotating disc animation ---------- */
+@keyframes spin-plate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.spin-plate-active {
+  animation: spin-plate 12s linear infinite !important;
+  animation-play-state: running !important;
+  will-change: transform;
+}
+.spin-plate-paused {
+  animation: spin-plate 12s linear infinite !important;
+  animation-play-state: paused !important;
+  will-change: transform;
+}
+
+/* ---------- custom sleek dark glass scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.queue-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .eq-bar,
+  .boot-pulse,
+  .fade-up,
+  .toast-in {
+    animation: none !important;
+  }
+}
