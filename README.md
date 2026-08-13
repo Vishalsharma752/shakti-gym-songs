@@ -1,64 +1,104 @@
-# IRON TEMPO — Gym Session Player
+# शक्ति · Gym Session Player
 
-A fullscreen workout music player. Real gym footage runs as the visual
-backdrop while **the exact supplied YouTube playlist** provides the audio
-through the official YouTube IFrame Player API, hidden behind a custom
-player UI.
+> **Heavy Weights, Heavier Beats.** A high-performance, fullscreen workout music player driven by YouTube audio and layered with dynamic gym footage, glassmorphic UI elements, and a 360° turntable disc.
 
-- Playlist: `PLBWZKm-dhAC7ZZ0EI-XWhwQNsvKi06hDw`
-- Engine: YouTube IFrame Player API (`listType: 'playlist'`) — **no API key required for playback**
-- The YouTube iframe is never shown as a video; it is the invisible playback engine.
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Run it
+---
 
+## ⚡ Features
+
+- 🏋️‍♂️ **Fullscreen Ambient Gym Backdrop**: Hardware-accelerated 60 FPS video drift with dynamic ambient lighting that reacts in real-time to music playback.
+- 🪩 **Full-Bleed 360° Vinyl Turntable Disc**: Audio disc plate with full-bleed album artwork, fine record grooves, and smooth 360° spin/pause rotation.
+- 🧊 **100% Transparent Glassmorphism UI**: Ultra-clean, 100% transparent floating playbar dock and session queue overlays (`backdrop-blur-xl`, border accents, zero dark tint).
+- ⚡ **0ms Optimistic UI Responses**: Instant play/pause, track skipping, and seek feedback without waiting for YouTube network latency.
+- 🎵 **Real YouTube Audio Engine**: Powered by the official YouTube IFrame Player API — **no API key required**.
+- ⌨️ **Keyboard Transport Controls**: Full hotkey support for seamless workout listening.
+- 📱 **Mobile & Desktop Optimized**: Fully responsive, lightweight, and hardware-accelerated for mid-range mobile devices up to 4K displays.
+
+---
+
+## ⌨️ Keyboard Transport Hotkeys
+
+| Key | Action |
+| --- | --- |
+| `Space` | Play / Pause playback |
+| `Key N` | Next track in queue |
+| `Key P` | Previous track |
+| `Key M` | Toggle Mute / Unmute |
+| `Arrow Up` | Volume Up (+5%) |
+| `Arrow Down` | Volume Down (-5%) |
+| `Arrow Right` | Seek Forward (+5 sec) |
+| `Arrow Left` | Seek Backward (-5 sec) |
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone the repository
 ```bash
-npm install
-npm run dev     # or: npm run build && npm run preview
+git clone https://github.com/Vishalsharma752/shakti-gym-songs.git
+cd shakti-gym-songs
 ```
 
-The player works immediately with the supplied playlist — no configuration needed.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-## Optional: YouTube Data API key
+### 3. Start development server
+```bash
+npm run dev
+```
 
-For **instant full metadata** (playlist name, every track's title, channel and
-duration at load time), add a YouTube Data API v3 key:
+### 4. Build for production
+```bash
+npm run build
+```
 
-1. Create a key at <https://console.cloud.google.com/apis/credentials>
-   (enable **YouTube Data API v3** for the project).
-2. Copy `.env.example` → `.env.local` and set:
+---
 
+## 🛠️ Technology Stack
+
+- **Framework**: React 19 + TypeScript
+- **Bundler**: Vite 7
+- **Styling**: TailwindCSS v4 + Custom Glassmorphism System
+- **Media Engine**: Official YouTube IFrame Player API
+- **Deployment**: Configured for instant Vercel / Netlify hosting (`vercel.json` included)
+
+---
+
+## 🔑 Optional Configuration (YouTube Data API v3)
+
+The player works 100% out of the box without any setup. If you want **instant metadata loading** (playlist title, song durations, channel names on initial boot), you can optionally add a YouTube Data API key:
+
+1. Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
    ```
-   VITE_YT_API_KEY=***
+2. Set your API key in `.env.local`:
+   ```env
+   VITE_YT_API_KEY=your_youtube_api_key_here
    ```
 
-3. Restart the dev server / rebuild.
+---
 
-**Without a key**, the app falls back to live sync — still 100% real data:
+## 🌐 Deploy to Vercel
 
-- real video IDs from `player.getPlaylist()`
-- titles/channels via CORS-friendly oEmbed lookups (per-track RETRY on failure)
-- durations from a hidden "probe" player that cues each video and reads
-  `getDuration()`, plus live playback as tracks run
-- real YouTube thumbnails (`maxresdefault → hqdefault → mqdefault` chain —
-  the last two exist for every video, so artwork can never break)
+This repository includes a pre-configured `vercel.json` for single-page app (SPA) routing:
 
-Anything still unknown shows a loading state and resolves from YouTube itself —
-mock data is never substituted.
+```bash
+npx vercel
+```
 
-## How sync works
+Or connect the repository `https://github.com/Vishalsharma752/shakti-gym-songs` directly to your [Vercel Dashboard](https://vercel.com/dashboard).
 
-The hidden `YT.Player` is the single source of truth. A 400 ms poll plus
-`onStateChange` events keep the custom UI locked to: current track,
-play/pause, buffering, current time, duration, volume, mute, playlist index,
-shuffle (`setShuffle`) and repeat (`setLoop` + manual one-track repeat).
-`playVideoAt(i)`, `nextVideo()` and `previousVideo()` drive track selection,
-so clicks in the custom queue play the exact YouTube videos.
+---
 
-## Key files
+## 📜 License
 
-| File | Purpose |
-| --- | --- |
-| `src/lib/youtube.ts` | Playlist ID, IFrame API loader, Data API + oEmbed metadata |
-| `src/hooks/useYouTubeEngine.ts` | Player lifecycle + two-way UI sync |
-| `src/lib/media.ts` | Gym background footage URLs |
-| `.env.example` | Where the optional API key goes |
+Distributed under the MIT License. Built for heavy lifts and heavier beats. 🏋️‍♂️🔥
