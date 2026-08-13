@@ -21,7 +21,6 @@ export function BackgroundVideo({ playing }: { playing: boolean }) {
         <video
           className="kenburns h-full w-full object-cover object-center opacity-85 transition-opacity duration-700 sm:opacity-90 transform-gpu"
           src={GYM_VIDEO_URL}
-          poster={GYM_POSTER_URL}
           autoPlay
           muted
           loop
